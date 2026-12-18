@@ -219,6 +219,12 @@ namespace s2industries.ZUGFeRD
                     {
                         _Writer.WriteElementString("cbc", "IssueDate", _formatDate(invoiceReferencedDocument.IssueDateTime.Value, false, true));
                     }
+                    // HR-BT-3 - optional note/description about the preceding invoice
+                    // (Croatian CIUS-2025 + ext-2025: cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentDescription)
+                    if (!string.IsNullOrWhiteSpace(invoiceReferencedDocument.Description))
+                    {
+                        _Writer.WriteElementString("cbc", "DocumentDescription", invoiceReferencedDocument.Description);
+                    }
                     _Writer.WriteEndElement(); // !cac:InvoiceDocumentReference
                     break; // only one reference allowed in UBL
                 }

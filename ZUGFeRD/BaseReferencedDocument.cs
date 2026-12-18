@@ -40,5 +40,15 @@ namespace s2industries.ZUGFeRD
         /// Bestelldatum / Lieferdatum
         /// </summary>
         public DateTime? IssueDateTime { get; set; }
+
+
+        /// <summary>
+        /// HR-BT-3 - Optional note/description about the referenced (previously issued) document.
+        /// The Croatian CIUS-2025 + ext-2025 profile uses it on the previous invoice reference
+        /// (cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentDescription), for example
+        /// to show the breakdown of the prepayment invoice deducted on a final invoice:
+        /// "Plaćeno po računu za predujam: (1-P1-1)\nOsnovica PDV 25%: 100.00 EUR\nPDV 25%: 25.00 EUR\nUkupno predujam: 125.00 EUR".
+        /// </summary>
+        public string Description { get; set; }
     }
 }

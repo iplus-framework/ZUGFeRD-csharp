@@ -1364,13 +1364,15 @@ namespace s2industries.ZUGFeRD
         /// <param name="id">Preceding invoice number</param>
         /// <param name="IssueDateTime">Preceding invoice date</param>
         /// <param name="TypeCode">Preceding invoice Type</param>
-        public void AddInvoiceReferencedDocument(string id, DateTime? IssueDateTime = null, InvoiceType? TypeCode = null)
+        /// <param name="Description">Optional note/description about the preceding invoice (HR-BT-3)</param>
+        public void AddInvoiceReferencedDocument(string id, DateTime? IssueDateTime = null, InvoiceType? TypeCode = null, string Description = null)
         {
             this._InvoiceReferencedDocuments.Add(new InvoiceReferencedDocument()
             {
                 ID = id,
                 IssueDateTime = IssueDateTime,
-                TypeCode = TypeCode
+                TypeCode = TypeCode,
+                Description = Description
             });
         }
 
